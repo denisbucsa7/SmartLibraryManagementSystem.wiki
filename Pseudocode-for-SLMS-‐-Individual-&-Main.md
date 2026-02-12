@@ -1,0 +1,3 @@
+Individual Pseudocode:
+
+Main pesudocode: 
