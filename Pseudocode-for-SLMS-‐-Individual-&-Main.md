@@ -137,3 +137,48 @@ CLASS Librarian EXTENDS User
     END PROCEDURE
 END CLASS
 
+**Administrator Class (Inherits User):**
+
+CLASS Administrator EXTENDS User
+     PRIVATE
+         borrowLimit : Integer
+         latePenalty : Decimal
+
+     CONSTRUCTOR
+         borrowLimit <- MAX_BORROW
+         latePenalty <- 2.0
+     END CONSTRUCTOR
+
+     PROCEDURE setBorrowLimit(limit)
+         borrowLimit <- limit
+     END PROCEDURE
+
+     PROCEDURE setLatePenalty(penalty)
+         latePenalty <- penalty
+     END PROCEDURE
+
+     PROCEDURE showRules()
+         DISPLAY borrowLimit
+         DISPLAY latePenalty
+     END PROCEDURE
+
+     PROCEDURE showMenu()
+         DISPLAY "Administrator menu"
+     END PROCEDURE
+END CLASS
+
+**Library System Class:**
+
+CLASS LibrarySystem
+     PRIVATE
+          books : List of Book
+
+     PROCEDURE addBook(id, title, author)
+          CREATE new Book
+          ADD book to books
+     END PROCEDURE
+     
+
+
+
+
