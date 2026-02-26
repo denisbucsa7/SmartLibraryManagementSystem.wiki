@@ -1,6 +1,6 @@
-Individual Pseudocode:
+# Individual Pseudocode:
 
-Book Class:
+**Book Class:**
 
 CLASS Book
     PRIVATE
@@ -10,10 +10,10 @@ CLASS Book
          status : BookStatus
 
     CONSTRUCTOR Book(i, t, a)
-         id = i
-         title = t
-         author = a
-         status = Available
+         id <- i
+         title <- t
+         author <- a
+         status <- Available
     END CONSTRUCTOR
 
     FUNCTION getID()
@@ -29,7 +29,7 @@ CLASS Book
     END FUNCTION
 
     PROCEDURE setStatus(newStatus)
-        status = newStatus
+        status <- newStatus
     END PROCEDURE 
 
     FUNCTION getStatusString()
@@ -43,5 +43,31 @@ CLASS Book
     END FUNCTION
 END CLASS
 
-User Class:
+**User Class:**
+
+ABSTRACT CLASS User
+    PROTECTED 
+        id : Integer
+        name : String
+        email : String
+        password : String
+
+    CONSTRUCTOR User(i, n, n, p)
+        id <- i
+        name <- n
+        email <- e
+        password <- p
+    END CONSTRUCTOR
+
+    PROCEDURE login()
+        DISPLAY name + "logged in"
+    END PROCEDURE
+
+    PROCEDURE logout()
+        DISPLAY name + "logged out"
+    END PROCEDURE
+
+    ABSTRACT PROCEDURE showMenu()
+END CLASS
+
 
