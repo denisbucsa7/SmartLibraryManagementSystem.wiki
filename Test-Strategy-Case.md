@@ -1,6 +1,6 @@
 # Testing
 
-Testing if bookStatus enumerators show as their names or position values.
+Testing if bookStatus enumerators show as their names or position values when borrowing and searching book.
 
 Showing 0,1,2 for available borrowed or reserved:
 
