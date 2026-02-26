@@ -2,26 +2,34 @@ There must be non functional and functional requirements within this system libr
 
 FUNCTIONAL:
 
-- Allows users to create an account and register
-- Enable librarians to either update, manage, or delete member profiles
-- Assign roles like administrator, librarian, borrower (user/member)
-- Add, update and delete book records (title, author etc)
-- Track inventory status( available, borrowed or damaged) 
-- Enables user to search for books by title, author or category
-- Automatically calculate fines for overdue items
-- Track and collect payment for penalties 
-- Secure login and authentication for staff and users
-- Notifications for due dates or availability on reserved books
-- Set a number of books a member can borrow
+- The system will allow three user roles: Member, Librarian and Administrator.
+- The system will allow users to log in and log out securely.
+- The system will allow members to search for books by title.
+- The system will display the current status of a book (Available, Borrowed, or Reserved).
+- The system will allow a member to borrow a book if: 
+    - The book is Available
+    - The member has not gone over the maximum borrow limit (Up to 5 books)
+- The system will allow members to return borrowed books.
+- The system will automatically update a books status to Borrowed when it is Borrowed.
+- The system will automatically update a books status to Available when returned.
+- The system will allow members to reserve a book that is currently borrowed.
+- The system will mark a book as Overdue if it has gone over the allowed loan period (up to 14 days).
+- The system will allow librarians to:
+    - Add books to the library 
+    - Remove books from the system
+- The system will allow Administrators to:
+    - Set the maximum borrowing limit
+    - Set the late penalty per day
+- The system will enforce the rule that a member cannot borrow more than the allowed limit.
 
 
 NNON-FUNCTIONAL:
 
-- Role based control system for librarians and administrators to protect user data
-- The system should handle growth in number of books, users and resources without redesign
-- User friendly interface (menu for each role) and be accessible for all ages
-- The system to be available for the user 100% of the time and used 24/7 any day of the week
-- If system fails, it can be recovered within an hour or less
-- Data handling should follow data protection regulations and standards
-- Response time for transactions should be within 2-3 seconds
-- 
+- The system will implement role based access control to restrict actions based on the user (Member, Librarian or Administrator.
+- The system will respond to borrowing, returning, and searching operations within 2-3 seconds.
+- The system will maintain data integrity by ensuring book status updates are consistent.
+- The system will be flexible and object oriented to support any future expansion (Adding Loan or Notification Classes).
+- The system will be user friendly with clear menu options for each role.
+- The system will be reliable and prevent any unauthorised access to protect user data.
+- The system will support any scalability to handle the increasing number of books and users without major redesign.
+- The system will follow secure programming practices to protect user credentials.
