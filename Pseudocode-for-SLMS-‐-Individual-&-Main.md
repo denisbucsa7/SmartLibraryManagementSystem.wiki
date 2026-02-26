@@ -213,7 +213,7 @@ CLASS LibrarySystem
 
      PROCEDURE reserveBook(member, bookId)
           FIND book BY id
-          IF bookStatus = Borrwed THEN
+          IF bookStatus = Borrowed THEN
                SET bookStatus TO Reserved
                CALL member.reserveBook(bookId)
                DISPLAY reservation message box
