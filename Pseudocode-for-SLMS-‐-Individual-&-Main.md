@@ -177,6 +177,52 @@ CLASS LibrarySystem
           CREATE new Book
           ADD book to books
      END PROCEDURE
+
+     PROCEDURE removeBook(id)
+          FIND book WITH id
+          REMOVE book FROM books
+     END PROCEDURE
+
+     PROCEDURE searchBook(title)
+          FOR EACH book IN books
+              IF book.title = title THEN
+                  DISPLAY book title AND status
+                  RETURN
+              END IF 
+          END FOR
+          DISPLAY "Book not found"
+     END PROCEDURE
+
+     PROCEDURE borrowBook(member, bookId)
+          FIND book BY id
+          IF book IS Available AND member canBorrow THEN
+              SET bookStatus TO Borrowed
+              CALL member.borrowBook(bookId)
+              DISPLAY success message box
+          ELSE 
+              DISPLAY failure message box
+          END IF
+     END PROCEDURE 
+
+     PROCEDURE returnBook(member, bookId)
+          FIND book BY id
+          SET bookStatus TO Available
+          CALL member.returnBook(bookId)
+          DISPLAY success message box
+     END PROCEDURE
+
+     PROCEDURE reserveBook(member, bookId)
+          FIND book BY id
+          IF bookStatus = Borrwed THEN
+               SET bookStatus TO Reserved
+               CALL member.reserveBook(bookId)
+               DISPLAY reservation message box
+          ELSE 
+               DISPLAY failure message box
+          END IF 
+     END PROCEDURE
+END CLASS
+
      
 
 
