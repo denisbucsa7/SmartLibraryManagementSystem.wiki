@@ -43,7 +43,7 @@ CLASS Book
     END FUNCTION
 END CLASS
 
-**User Class:**
+**User Class (Abstract):**
 
 ABSTRACT CLASS User
     PROTECTED 
@@ -70,4 +70,70 @@ ABSTRACT CLASS User
     ABSTRACT PROCEDURE showMenu()
 END CLASS
 
+**Member Class (Inherits User):**
+
+CLASS Member EXTENDS User
+    PRIVATE
+         borrowedBooks : List of Integer
+         borrowedDays : List of Integer
+         reservedBooks : List of Integer
+
+    FUNCTION canBorrow()
+         IF size of borrowedBooks < MAX_BORROW THEN
+            RETURN TRUE
+         ELSE 
+            RETURN FALSE
+         END IF 
+    END FUNCTION
+
+    PROCEDURE borrowBook(bookId)
+         ADD bookId TO borrowedBooks
+         ADD 0 TO borrowedDays
+    END PROCEDURE
+
+    PROCEDURE returnBook(bookId)
+         FIND bookId IN borrowedBooks
+         REMOVE bookId FROM borrowedBooks
+         REMOVE corresponding days FROM borrwedDays
+    END PROCEDURE
+
+    PROCEDURE reserveBook(bookId)
+         ADD bookId TO reservedBooks
+    END PROCEDURE
+
+    PROCEDURE incrementDays()
+         FOR EACH day IN borrowedDays
+             day <- day + 1
+         END FOR
+    END PROCEDURE
+
+    PROCEDURE checkOverdue()
+         FOR EACH borrowed book
+             IF borrowedDays > LOAN_DAYS THEN
+                 DISPLAY "Book is overdue"
+             END IF
+         END FOR
+    END PROCEDURE
+
+    PROCEDURE showMenu()
+         DISPLAY "Member menu"
+    END PROCEDURE
+END CLASS
+
+**Librarian Class (Inherits User): **
+
+CLASS Librarian EXTENDS User
+
+    PROCEDURE addBook()
+          DISPLAY "Book added"
+    END PROCEDURE
+
+    PROCEDURE removeBook()
+          DISPLAY "Book removed"
+    END PROCEDURE
+
+    PROCEDURE showMenu()
+         DISPLAY "Librarian Menu"
+    END PROCEDURE
+END CLASS
 
