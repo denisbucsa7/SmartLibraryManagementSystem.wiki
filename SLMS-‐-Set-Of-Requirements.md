@@ -1,6 +1,6 @@
 There must be non functional and functional requirements within this system library management system.
 
-FUNCTIONAL:
+## FUNCTIONAL:
 
 - The system will allow three user roles: Member, Librarian and Administrator.
 - The system will allow users to log in and log out securely.
@@ -28,7 +28,7 @@ FUNCTIONAL:
 - The system will send members notifications for due dates, overdue books or available reservations.
 
 
-NON-FUNCTIONAL:
+## NON-FUNCTIONAL:
 
 - The system will implement role based access control to restrict actions based on the user (Member, Librarian or Administrator.
 - The system will respond to borrowing, returning, and searching operations within 2-3 seconds.
