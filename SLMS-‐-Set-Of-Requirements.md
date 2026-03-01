@@ -13,17 +13,22 @@ FUNCTIONAL:
 - The system will automatically update a books status to Borrowed when it is Borrowed.
 - The system will automatically update a books status to Available when returned.
 - The system will allow members to reserve a book that is currently borrowed.
+- The system will expire reservations after 3 days if not collected.
 - The system will mark a book as Overdue if it has gone over the allowed loan period (up to 14 days).
 - The system will allow librarians to:
     - Add books to the library 
     - Remove books from the system
+    - Handle borrowing and reservation requests
+    - Make reports on the list of overdue books 
 - The system will allow Administrators to:
     - Set the maximum borrowing limit
     - Set the late penalty per day
-- The system will enforce the rule that a member cannot borrow more than the allowed limit.
+    - Manage member and librarian accounts
+- The system will set rules around members not borrowing more than the allowed limit.
+- The system will send members notifications for due dates, overdue books or available reservations.
 
 
-NNON-FUNCTIONAL:
+NON-FUNCTIONAL:
 
 - The system will implement role based access control to restrict actions based on the user (Member, Librarian or Administrator.
 - The system will respond to borrowing, returning, and searching operations within 2-3 seconds.
