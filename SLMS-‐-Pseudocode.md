@@ -43,7 +43,22 @@ CLASS Book
     END FUNCTION
 END CLASS
 
-**User Class (Abstract):**
+**Notification Class: **
+
+CLASS Notification
+    PRIVATE
+        message : String
+
+    CONSTRUCTOR Notification(msg)
+        message <- msg
+    END CONSTRUCTOR
+
+    PROCEDURE send()
+        DISPLAY "Notification: " + message
+    END PROCEDURE
+END CLASS
+
+**User Class (Abstract): **
 
 ABSTRACT CLASS User
     PROTECTED 
@@ -52,12 +67,16 @@ ABSTRACT CLASS User
         email : String
         password : String
 
-    CONSTRUCTOR User(i, n, n, p)
+    CONSTRUCTOR User(i, n, e, p)
         id <- i
         name <- n
         email <- e
         password <- p
     END CONSTRUCTOR
+
+    FUNCTION authenticate(inputEmail, inputPassword)
+         RETURN email = inputEmail AND password = inputPassword
+    END FUNCTION
 
     PROCEDURE login()
         DISPLAY name + "logged in"
@@ -77,13 +96,12 @@ CLASS Member EXTENDS User
          borrowedBooks : List of Integer
          borrowedDays : List of Integer
          reservedBooks : List of Integer
+         reservationDays : List of Integer
+
+    FRIEND CLASS LibrarySystem
 
     FUNCTION canBorrow()
-         IF size of borrowedBooks < MAX_BORROW THEN
-            RETURN TRUE
-         ELSE 
-            RETURN FALSE
-         END IF 
+         RETURN size of borrowedBooks < limit
     END FUNCTION
 
     PROCEDURE borrowBook(bookId)
@@ -94,11 +112,12 @@ CLASS Member EXTENDS User
     PROCEDURE returnBook(bookId)
          FIND bookId IN borrowedBooks
          REMOVE bookId FROM borrowedBooks
-         REMOVE corresponding days FROM borrwedDays
+         REMOVE corresponding days FROM borrowedDays
     END PROCEDURE
 
     PROCEDURE reserveBook(bookId)
          ADD bookId TO reservedBooks
+         ADD 0 TO reservationDays
     END PROCEDURE
 
     PROCEDURE incrementDays()
@@ -107,33 +126,141 @@ CLASS Member EXTENDS User
          END FOR
     END PROCEDURE
 
+    PROCEDURE incrementReservationDays()
+         FOR EACH day IN reservationDays
+             day <- day + 1
+         END FOR
+    END PROCEDURE
+
     PROCEDURE checkOverdue()
-         FOR EACH borrowed book
-             IF borrowedDays > LOAN_DAYS THEN
-                 DISPLAY "Book is overdue"
-             END IF
+         FOR i = 0 TO size of BorrowedBooks - 1
+            IF borrowedDays[i] > LOAN_DAYS - 1 THEN
+               DISPLAY "Reminder: Book ID " + borrowedBooks[i] + " is overdue tomorrow"
+            END IF
+            IF borrowedDays[i] > LOAN_DAYS THEN
+               CREATE Notification("Book ID " + borrowedBooks[i] + " is overdue")
+               CALL send() ON Notification
+            END IF 
          END FOR
     END PROCEDURE
 
     PROCEDURE showMenu()
-         DISPLAY "Member menu"
+         DISPLAY "Member menu: Search | Borrow | Return"
     END PROCEDURE
+END CLASS
+
+**Library System Class:**
+
+CLASS LibrarySystem
+     PRIVATE
+          books : List of Book
+          borrowLimit : Integer
+          latePenalty : Decimal
+
+     CONSTRUCTOR LibrarySystem()
+          borrowLimit <- MAX_BORROW
+          latePenalty <- 2.0
+     END CONSTRUCTOR
+
+     PROCEDURE setBorrowLimit(limit)
+          borrowLimit <- limit
+     END PROCEDURE
+
+     FUNCTION getBorrowLimit()
+          RETURN borrowLimit
+     END FUNCTION
+
+     PROCEDURE setLatePenalty(penalty)
+         latePenalty <- penalty
+     END PROCEDURE 
+
+     PROCEDURE addBook(id, title, author)
+          CREATE Book(id, title, author)
+          ADD Book TO books
+     END PROCEDURE
+
+     PROCEDURE removeBook(id)
+          FIND book WITH id IN books
+          REMOVE Book FROM books
+     END PROCEDURE
+
+     PROCEDURE searchBook(title)
+          FOR EACH book IN books
+              IF book.title = title THEN
+                  DISPLAY book title + " | Status:" + book.getStatusString()
+                  RETURN
+              END IF 
+          END FOR
+          DISPLAY "Book not found"
+     END PROCEDURE
+
+     PROCEDURE borrowBook(member, bookId)
+          FIND book WITH bookId IN books
+          IF book.getStatus() = Available AND member.canBorrow(borrowLimit) THEN
+              book.setStatus(Borrowed)
+              member.borrowBook(bookId)
+              DISPLAY "Book borrowed successfully"
+          ELSE 
+              DISPLAY "Borrow failed"
+          END IF
+     END PROCEDURE 
+
+     PROCEDURE returnBook(member, bookId)
+          FIND book WITH BookId IN books
+          book.setStatus(Available)
+          member.returnBook(bookId)
+          DISPLAY "Book returned successfully"
+     END PROCEDURE
+
+     PROCEDURE reserveBook(member, bookId)
+          FIND book WITH BookId IN books
+          IF book.getStatus() = Borrowed THEN
+               book.setStatus(Reserved)
+               member.reserveBook(bookId)
+               DISPLAY "Book reserved (expires in 3 days)"
+          ELSE 
+               DISPLAY "Reservation failed"
+          END IF 
+     END PROCEDURE
+
+     PROCEDURE checkReservationExpiry(member)
+          FOR i = 0 TO size of member.reservedBooks -1
+             IF member.reservationDays[i] >= RESERVATION_DAYS THEN
+                 SET expiredBookId <- member.reservedBooks[i]
+                 FIND book WITH expiredBookId IN books
+                 book.setStatus(Available)
+                 CREATE Notification("Reservation expired for Book ID " + expiredBookId)
+                 CALL send() ON Notification
+                 REMOVE expiredBookId FROM member.reservedBooks
+                 REMOVE corresponding day FROM member.reservationDays
+                 i <- i - 1
+             END IF
+          END FOR
+     END PROCEDURE
+
+     PROCEDURE generateOverdueReport(member)
+           CALL member.checkOverdue()
+     END PROCEDURE
 END CLASS
 
 **Librarian Class (Inherits User): **
 
 CLASS Librarian EXTENDS User
 
-    PROCEDURE addBook()
-          DISPLAY "Book added"
+    PROCEDURE addBook(system, id, title, author)
+          CALL system.addBook(id, title, author)
     END PROCEDURE
 
-    PROCEDURE removeBook()
-          DISPLAY "Book removed"
+    PROCEDURE removeBook(system, id)
+          CALL system.removeBook(id)
+    END PROCEDURE
+
+    PROCEDURE viewOverdueReport(system, member)
+          CALL system.generateOverdueReport(member)
     END PROCEDURE
 
     PROCEDURE showMenu()
-         DISPLAY "Librarian Menu"
+         DISPLAY "Librarian Menu: Add | Remove | View Reports"
     END PROCEDURE
 END CLASS
 
@@ -149,82 +276,20 @@ CLASS Administrator EXTENDS User
          latePenalty <- 2.0
      END CONSTRUCTOR
 
-     PROCEDURE setBorrowLimit(limit)
-         borrowLimit <- limit
+     PROCEDURE setBorrowLimit(system, limit)
+         CALL system.setBorrowLimit(limit)
      END PROCEDURE
 
-     PROCEDURE setLatePenalty(penalty)
-         latePenalty <- penalty
+     PROCEDURE setLatePenalty(system, penalty)
+         CALL system.setLatePenalty(penalty)
      END PROCEDURE
 
      PROCEDURE showRules()
-         DISPLAY borrowLimit
-         DISPLAY latePenalty
+         DISPLAY "BorrowLimit: " + borrowLimit
+         DISPLAY "Late Penalty: " + latePenalty
      END PROCEDURE
 
      PROCEDURE showMenu()
-         DISPLAY "Administrator menu"
+         DISPLAY "Administrator menu: Manage Users | Set Rules"
      END PROCEDURE
 END CLASS
-
-**Library System Class:**
-
-CLASS LibrarySystem
-     PRIVATE
-          books : List of Book
-
-     PROCEDURE addBook(id, title, author)
-          CREATE new Book
-          ADD book to books
-     END PROCEDURE
-
-     PROCEDURE removeBook(id)
-          FIND book WITH id
-          REMOVE book FROM books
-     END PROCEDURE
-
-     PROCEDURE searchBook(title)
-          FOR EACH book IN books
-              IF book.title = title THEN
-                  DISPLAY book title AND status
-                  RETURN
-              END IF 
-          END FOR
-          DISPLAY "Book not found"
-     END PROCEDURE
-
-     PROCEDURE borrowBook(member, bookId)
-          FIND book BY id
-          IF book IS Available AND member canBorrow THEN
-              SET bookStatus TO Borrowed
-              CALL member.borrowBook(bookId)
-              DISPLAY success message box
-          ELSE 
-              DISPLAY failure message box
-          END IF
-     END PROCEDURE 
-
-     PROCEDURE returnBook(member, bookId)
-          FIND book BY id
-          SET bookStatus TO Available
-          CALL member.returnBook(bookId)
-          DISPLAY success message box
-     END PROCEDURE
-
-     PROCEDURE reserveBook(member, bookId)
-          FIND book BY id
-          IF bookStatus = Borrowed THEN
-               SET bookStatus TO Reserved
-               CALL member.reserveBook(bookId)
-               DISPLAY reservation message box
-          ELSE 
-               DISPLAY failure message box
-          END IF 
-     END PROCEDURE
-END CLASS
-
-     
-
-
-
-
