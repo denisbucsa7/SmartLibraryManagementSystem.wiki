@@ -1,6 +1,6 @@
 # Individual Pseudocode:
 
-**Book Class:**
+## Book Class:
 
 CLASS Book
     PRIVATE
@@ -43,7 +43,7 @@ CLASS Book
     END FUNCTION
 END CLASS
 
-**Notification Class: **
+## Notification Class: 
 
 CLASS Notification
     PRIVATE
@@ -58,7 +58,7 @@ CLASS Notification
     END PROCEDURE
 END CLASS
 
-**User Class (Abstract): **
+## User Class (Abstract): 
 
 ABSTRACT CLASS User
     PROTECTED 
@@ -89,7 +89,7 @@ ABSTRACT CLASS User
     ABSTRACT PROCEDURE showMenu()
 END CLASS
 
-**Member Class (Inherits User):**
+## Member Class (Inherits User):
 
 CLASS Member EXTENDS User
     PRIVATE
@@ -149,7 +149,7 @@ CLASS Member EXTENDS User
     END PROCEDURE
 END CLASS
 
-**Library System Class:**
+## Library System Class:
 
 CLASS LibrarySystem
      PRIVATE
@@ -243,7 +243,7 @@ CLASS LibrarySystem
      END PROCEDURE
 END CLASS
 
-**Librarian Class (Inherits User): **
+## Librarian Class (Inherits User): 
 
 CLASS Librarian EXTENDS User
 
@@ -264,7 +264,7 @@ CLASS Librarian EXTENDS User
     END PROCEDURE
 END CLASS
 
-**Administrator Class (Inherits User):**
+## Administrator Class (Inherits User):
 
 CLASS Administrator EXTENDS User
      PRIVATE
