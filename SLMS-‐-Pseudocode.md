@@ -24,6 +24,10 @@ CLASS Book
         RETURN title
     END FUNCTION
 
+    FUNCTION getAuthor()
+        RETURN author
+    END FUNCTION
+
     FUNCTION getStatus()
         RETURN status
     END FUNCTION
@@ -128,7 +132,7 @@ CLASS Member EXTENDS User
 
     PROCEDURE incrementReservationDays()
          FOR EACH day IN reservationDays
-             day <- day + 1
+             reservationDays[i] <- reservationDays[i] + 1
          END FOR
     END PROCEDURE
 
@@ -184,11 +188,11 @@ CLASS LibrarySystem
           REMOVE Book FROM books
      END PROCEDURE
 
-     PROCEDURE searchBook(title)
+     PROCEDURE searchBook(query)
           FOR EACH book IN books
-              IF book.title = title THEN
-                  DISPLAY book title + " | Status:" + book.getStatusString()
-                  RETURN
+              IF book.title = query OR book.author = query THEN
+                 DISPLAY "Found: " + book.title + " by " + book.author + " | Status: " + book.getStatusString()
+                 RETURN
               END IF 
           END FOR
           DISPLAY "Book not found"
@@ -239,7 +243,14 @@ CLASS LibrarySystem
      END PROCEDURE
 
      PROCEDURE generateOverdueReport(member)
-           CALL member.checkOverdue()
+           FOR i = 0 TO size(member.borrowedBooks) -1
+               IF member.borrowedDays[i] > LOAN_DAYS THEN
+                  overdueDays <- memberborrowedDays[i] - LOAN_DAYS
+                  fine <- overdueDays * latePenalty
+                  CREATE Notification("Book ID: " + member.borrowedBooks[i] + " is overdue. Fine: GBP" + fine)
+                  CALL send() ON Notification
+              END IF
+           END FOR 
      END PROCEDURE
 END CLASS
 
@@ -267,14 +278,6 @@ END CLASS
 ## Administrator Class (Inherits User):
 
 CLASS Administrator EXTENDS User
-     PRIVATE
-         borrowLimit : Integer
-         latePenalty : Decimal
-
-     CONSTRUCTOR
-         borrowLimit <- MAX_BORROW
-         latePenalty <- 2.0
-     END CONSTRUCTOR
 
      PROCEDURE setBorrowLimit(system, limit)
          CALL system.setBorrowLimit(limit)
@@ -284,12 +287,23 @@ CLASS Administrator EXTENDS User
          CALL system.setLatePenalty(penalty)
      END PROCEDURE
 
-     PROCEDURE showRules()
-         DISPLAY "BorrowLimit: " + borrowLimit
-         DISPLAY "Late Penalty: " + latePenalty
+     PROCEDURE showRules(system)
+         DISPLAY "BorrowLimit: " + system.borrowLimit()
      END PROCEDURE
 
      PROCEDURE showMenu()
          DISPLAY "Administrator menu: Manage Users | Set Rules"
+     END PROCEDURE
+
+     PROCDURE addUser(system, user)
+         CALL system.addUser(user)
+     END PROCEDURE
+
+     PROCDURE removeUser(system, userId)
+         CALL system.removeUser(userId)
+     END PROCEDURE
+
+     PROCDURE viewUsers(system)
+         CALL system.listUsers()
      END PROCEDURE
 END CLASS
