@@ -10,7 +10,7 @@
 
 ![SLMS (3)](https://github.com/user-attachments/assets/c94746cf-29e9-4dc4-a963-5687f43702c9)
 
-### Updated class diagram for clarity:
+### Updated class diagram for clarity and newly added code:
 
 ![SLMS (4)](https://github.com/user-attachments/assets/aa26e97a-b9b1-4f45-9ca8-5dc9f0e0e811)
 
