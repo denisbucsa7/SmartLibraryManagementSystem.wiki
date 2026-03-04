@@ -99,6 +99,7 @@ CLASS Member EXTENDS User
     PRIVATE
          borrowedBooks : List of Integer
          borrowedDays : List of Integer
+         borrowedDates : List of DateTime
          reservedBooks : List of Integer
          reservationDays : List of Integer
 
@@ -111,6 +112,7 @@ CLASS Member EXTENDS User
     PROCEDURE borrowBook(bookId)
          ADD bookId TO borrowedBooks
          ADD 0 TO borrowedDays
+         ADD CURRENT_DATE TO borrowedDates
     END PROCEDURE
 
     PROCEDURE returnBook(bookId)
@@ -203,7 +205,12 @@ CLASS LibrarySystem
           IF book.getStatus() = Available AND member.canBorrow(borrowLimit) THEN
               book.setStatus(Borrowed)
               member.borrowBook(bookId)
-              DISPLAY "Book borrowed successfully"
+
+              SET borrowDate <- CURRENT_DATE
+              SET dueDate <- borrowDate + LOAN_DAYS
+
+              CREATE Notification("Book borrowed successfully. Due date: " + dueDate)
+              CALL send() ON Notification
           ELSE 
               DISPLAY "Borrow failed"
           END IF
