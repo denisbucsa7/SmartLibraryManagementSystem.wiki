@@ -5,6 +5,7 @@ There must be non functional and functional requirements within this system libr
 - The system will allow three user roles: Member, Librarian and Administrator.
 - The system will allow users to log in and log out securely.
 - The system will allow members to search for books by title.
+- The system will allow members to search for books by author.
 - The system will display the current status of a book (Available, Borrowed, or Reserved).
 - The system will allow a member to borrow a book if: 
     - The book is Available
@@ -15,6 +16,7 @@ There must be non functional and functional requirements within this system libr
 - The system will allow members to reserve a book that is currently borrowed.
 - The system will expire reservations after 3 days if not collected.
 - The system will mark a book as Overdue if it has gone over the allowed loan period (up to 14 days).
+- The system will send reminders for books due tomorrow.
 - The system will allow librarians to:
     - Add books to the library 
     - Remove books from the system
@@ -26,6 +28,7 @@ There must be non functional and functional requirements within this system libr
     - Manage member and librarian accounts
 - The system will set rules around members not borrowing more than the allowed limit.
 - The system will send members notifications for due dates, overdue books or available reservations.
+- The system will format fines clearly to 2 decimal places.
 
 
 ## NON-FUNCTIONAL:
@@ -38,3 +41,6 @@ There must be non functional and functional requirements within this system libr
 - The system will be reliable and prevent any unauthorised access to protect user data.
 - The system will support any scalability to handle the increasing number of books and users without major redesign.
 - The system will follow secure programming practices to protect user credentials.
+- The system will send overdue reminders and notifications to improve user experience.
+- The system will allow days to pass by for testing overdue books and reservation expiry.
+- The system will provide menus per user role for clarity and maintainability.
