@@ -4,12 +4,14 @@ There must be non functional and functional requirements within this system libr
 
 - The system will allow three user roles: Member, Librarian and Administrator.
 - The system will allow users to log in and log out securely.
-- The system will allow members to search for books by title.
-- The system will allow members to search for books by author.
+- The system will allow members to search for books by title and author.
 - The system will display the current status of a book (Available, Borrowed, or Reserved).
 - The system will allow a member to borrow a book if: 
     - The book is Available
     - The member has not gone over the maximum borrow limit (Up to 5 books)
+- The system will record the date a book is borrowed for accurate calculation.
+- The system will calculate and display the due date when a book is borrowed.
+- The system will calculate fines based on the number of days passed and the due date.
 - The system will allow members to return borrowed books.
 - The system will automatically update a books status to Borrowed when it is Borrowed.
 - The system will automatically update a books status to Available when returned.
