@@ -14,4 +14,8 @@
 
 ![SLMS (4)](https://github.com/user-attachments/assets/aa26e97a-b9b1-4f45-9ca8-5dc9f0e0e811)
 
+### Should be last revision (added borrowedDates to track date and time):
+
+![SLMS (5)](https://github.com/user-attachments/assets/6ce880a7-46f4-452c-81c5-ed4de720dc66)
+
 
