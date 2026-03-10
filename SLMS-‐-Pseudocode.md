@@ -314,3 +314,117 @@ CLASS Administrator EXTENDS User
          CALL system.listUsers()
      END PROCEDURE
 END CLASS
+
+
+PROGRAM Main
+
+    CREATE LibrarySystem library
+
+    CALL library.addBook(1, "A Tour of C++", "Bjarne Stroustrup")
+    CALL library.addBook(2, "Object-Oriented Thought Process", "Matt Weisfeld")
+    CALL library.addBook(3, "Data Structures", "Mark Allen Weiss")
+
+    CREATE Member m1 (101, "Denis B", "denisb@gmail.com", "4321")
+    CREATE Librarian l1 (201, "Catherine Williams", "catherinew@gmail.com", "7654")
+    CREATE Administrator admin (301, "Admin", "admin@gmail.com", "9999")
+
+    CALL library.addUser(m1)
+    CALL library.addUser(l1)
+    CALL library.addUser(admin)
+
+    DISPLAY "Library System Login"
+    DISPLAY "1. Member"
+    DISPLAY "2. Librarian"
+    DISPLAY "3. Administrator"
+
+    INPUT roleChoice
+
+    IF roleChoice = 1 THEN
+        INPUT email
+        INPUT password
+        IF m1.authenticate(email, password) THEN
+            CALL m1.login()
+            REPEAT
+                CALL m1.showMenu()
+                DISPLAY "1 Search Book"
+                DISPLAY "2 Borrow Book"
+                DISPLAY "3 Return Book"
+                DISPLAY "4 Reserve Book"
+                DISPLAY "0 Logout"
+
+                INPUT choice
+
+                IF choice = 1 THEN
+                    INPUT query
+                    CALL library.searchBook(query)
+                ELSE IF choice = 2 THEN
+                    INPUT bookId
+                    CALL library.borrowBook(m1, bookId)
+                ELSE IF choice = 3 THEN
+                    INPUT bookId
+                    CALL library.returnBook(m1, bookId)
+                ELSE IF choice = 4 THEN
+                    INPUT bookId
+                    CALL library.reserveBook(m1, bookId)
+                END IF
+            UNTIL choice = 0
+            CALL m1.logout()
+        END IF
+    END IF
+
+    IF roleChoice = 2 THEN
+        INPUT email
+        INPUT password
+        IF l1.authenticate(email, password) THEN
+            CALL l1.login()
+            REPEAT
+                CALL l1.showMenu()
+                DISPLAY "1 Add Book"
+                DISPLAY "2 Remove Book"
+                DISPLAY "3 View Overdue Report"
+                DISPLAY "0 Logout"
+                INPUT choice
+                IF choice = 1 THEN
+                    INPUT id
+                    INPUT title
+                    INPUT author
+                    CALL l1.addBook(library, id, title, author)
+                ELSE IF choice = 2 THEN
+                    INPUT id
+                    CALL l1.removeBook(library, id)
+                ELSE IF choice = 3 THEN
+                    CALL l1.viewOverdueReport(library, m1)
+                END IF
+            UNTIL choice = 0
+            CALL l1.logout()
+        END IF
+    END IF
+
+    IF roleChoice = 3 THEN
+        INPUT email
+        INPUT password
+        IF admin.authenticate(email, password) THEN
+            CALL admin.login()
+            REPEAT
+                CALL admin.showMenu()
+                DISPLAY "1 Set Borrow Limit"
+                DISPLAY "2 Set Late Penalty"
+                DISPLAY "3 View Users"
+                DISPLAY "0 Logout"
+
+                INPUT choice
+                IF choice = 1 THEN
+                    INPUT limit
+                    CALL admin.setBorrowLimit(library, limit)
+                ELSE IF choice = 2 THEN
+                    INPUT penalty
+                    CALL admin.setLatePenalty(library, penalty)
+                ELSE IF choice = 3 THEN
+                    CALL admin.viewUsers(library)
+                END IF
+            UNTIL choice = 0
+            CALL admin.logout()
+        END IF
+    END IF
+    DISPLAY "System closed"
+END PROGRAM
