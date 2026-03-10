@@ -316,7 +316,7 @@ CLASS Administrator EXTENDS User
 END CLASS
 
 
-PROGRAM Main
+PROGRAM main
 
     CREATE LibrarySystem library
 
