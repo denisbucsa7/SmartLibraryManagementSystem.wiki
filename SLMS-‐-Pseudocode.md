@@ -325,7 +325,7 @@ PROGRAM main
     CALL library.addBook(3, "Data Structures", "Mark Allen Weiss")
 
     CREATE Member m1 (101, "Denis B", "denisb@gmail.com", "4321")
-    CREATE Librarian l1 (201, "Catherine Williams", "catherinew@gmail.com", "7654")
+    CREATE Librarian l1 (201, "Ian Visnevschi", "ianv@gmail.com", "1234")
     CREATE Administrator admin (301, "Admin", "admin@gmail.com", "9999")
 
     CALL library.addUser(m1)
