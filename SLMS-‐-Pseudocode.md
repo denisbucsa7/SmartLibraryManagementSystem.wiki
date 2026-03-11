@@ -360,12 +360,18 @@ PROGRAM main
                 ELSE IF choice = 2 THEN
                     INPUT bookId
                     CALL library.borrowBook(m1, bookId)
+                    FOR i = 1 TO 15
+                         CALL m1.incrementDays()
+                    END FOR
                 ELSE IF choice = 3 THEN
                     INPUT bookId
                     CALL library.returnBook(m1, bookId)
                 ELSE IF choice = 4 THEN
                     INPUT bookId
                     CALL library.reserveBook(m1, bookId)
+                    FOR i = 1 TO 15
+                         CALL m1.incrementReservationDays()
+                    END FOR
                 END IF
             UNTIL choice = 0
             CALL m1.logout()
