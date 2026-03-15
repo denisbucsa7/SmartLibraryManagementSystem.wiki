@@ -416,6 +416,8 @@ PROGRAM main
                 DISPLAY "1 Set Borrow Limit"
                 DISPLAY "2 Set Late Penalty"
                 DISPLAY "3 View Users"
+                DISPLAY "4 Add User"
+                DISPLAY "5 Remove User"
                 DISPLAY "0 Logout"
 
                 INPUT choice
@@ -427,7 +429,43 @@ PROGRAM main
                     CALL admin.setLatePenalty(library, penalty)
                 ELSE IF choice = 3 THEN
                     CALL admin.viewUsers(library)
+                ELSE IF choice =4 THEN
+                   OUTPUT "Enter User ID"
+                INPUT id
+
+                OUTPUT "Enter Name"
+                INPUT name
+
+                OUTPUT "Enter Email"
+                INPUT email
+
+                OUTPUT "Enter Password"
+                INPUT password
+
+                OUTPUT "Select Role (1 = Member, 2 = Librarian)"
+                INPUT role
+                IF role = 1 THEN
+                    CREATE Member using id, name, email, password
+                    ADD Member to library system
+                    OUTPUT "Member added successfully"
+                ELSE IF role = 2 THEN
+                    CREATE Librarian using id, name, email, password
+                    ADD Librarian to library system
+                    OUTPUT "Librarian added successfully"
+                ELSE
+                    OUTPUT "Invalid role"
                 END IF
+
+            ELSE IF choice = 5 THEN
+                OUTPUT "Enter User ID to remove"
+                INPUT userId
+                REMOVE user from System using userId
+                OUTPUT "User removed if ID only exists"
+            END IF
+        UNTIL choice = 0
+        DISPLAY "Administrator logged out"
+
+       END IF      
             UNTIL choice = 0
             CALL admin.logout()
         END IF
