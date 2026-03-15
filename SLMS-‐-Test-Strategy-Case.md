@@ -1,17 +1,7 @@
 # Testing
 
-Testing if bookStatus enumerators show as their names or position values when borrowing and searching book.
+<img width="602" height="796" alt="image" src="https://github.com/user-attachments/assets/eda09201-f218-4a46-b8c6-5506a1713bc5" />
 
-Showing 0,1,2 for available borrowed or reserved:
+<img width="516" height="757" alt="image" src="https://github.com/user-attachments/assets/3802c1ef-12c2-43d7-9b6a-0dea23dc74b9" />
 
-<img width="794" height="272" alt="image" src="https://github.com/user-attachments/assets/274e9b54-6359-44db-affb-623479f39abd" />
-<img width="644" height="286" alt="image" src="https://github.com/user-attachments/assets/beb7ad6d-3df9-4671-b8d3-91ff486a71d3" />
-<img width="766" height="701" alt="image" src="https://github.com/user-attachments/assets/a987e664-7059-4d2c-9e03-a8c9ff31c40e" />
- 
-
-Showing Available Borrowed and Reserved instead of 0,1, 2:
- 
-<img width="631" height="525" alt="image" src="https://github.com/user-attachments/assets/e2934f52-a67b-4a14-903f-db4521af19d2" />
-<img width="638" height="286" alt="image" src="https://github.com/user-attachments/assets/92d5a279-d2cc-4bf1-89d6-962c151983ab" />
-<img width="766" height="701" alt="image" src="https://github.com/user-attachments/assets/93e23f35-6cd2-4db9-ad8c-6a889206ca83" />
-
+<img width="555" height="665" alt="image" src="https://github.com/user-attachments/assets/7a73346b-0ec7-4a42-9287-c89ee8efdd5c" />
